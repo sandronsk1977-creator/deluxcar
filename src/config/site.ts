@@ -22,9 +22,8 @@ export const site = {
 
   contact: {
     phoneLabel: '+55 (62) 99238-0125',
-    address: 'Rua Santa Rosa, Qd. 35, Lt. 02, Setor Maysa 1, Trindade - GO, CEP 75380-331',
-    // Texto provisório explícito. Substitua pelo horário real quando confirmado.
-    hours: 'A definir',
+    address: 'Rua Santa Rosa, QD. 35, ALT. 03, Galpão 02, Setor Maysa I, Trindade - GO',
+    hours: 'De segunda a sexta das 8hs às 18hs • Sábado até as 12hs',
     instagramLabel: '@delux_car_oficial',
     instagramUrl: 'https://www.instagram.com/delux_car_oficial/',
   },

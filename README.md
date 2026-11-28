@@ -63,8 +63,8 @@ Tudo que pode mudar sem editar componentes está em `src/config/site.ts`:
 - `beforeAfter`: caminhos das imagens do comparador arrastável.
 - `nav`: itens do menu.
 
-> `contact.hours` está como **"A definir"** de propósito: não inventamos horário de funcionamento.
-> Os demais dados já tinham sido informados antes; confirme-os antes de publicar.
+> Endereço e horário já atualizados conforme informado: segunda a sexta das 8hs às 18hs e sábado até as 12hs.
+> Confirme os dados antes de publicar alterações futuras.
 
 Se alterar telefone/endereço, atualize também o JSON-LD em `index.html` (está duplicado lá para SEO estático).
 
