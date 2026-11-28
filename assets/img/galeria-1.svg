@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="PINTURA COMPLETA · placeholder">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a0a0c"/><stop offset=".55" stop-color="#15171d"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
+ <radialGradient id="spot"><stop stop-color="#facc15" stop-opacity=".22"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#facc15"/><stop offset=".45" stop-color="#facc15"/><stop offset="1" stop-color="#14161b"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3b4655"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b1d23"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<ellipse cx="600" cy="290" rx="560" ry="300" fill="url(#spot)"/>
+<g stroke="#ffffff" stroke-opacity=".045" stroke-width="2">
+ <path d="M100 0 V520 M300 0 V520 M500 0 V520 M700 0 V520 M900 0 V520 M1100 0 V520"/>
+ <path d="M0 120 H1200 M0 260 H1200 M0 400 H1200"/>
+</g>
+<rect y="500" width="1200" height="175" fill="url(#floor)"/>
+<g stroke="#facc15" stroke-opacity=".12" stroke-width="2">
+ <path d="M0 560 H1200 M0 620 H1200 M600 500 L120 675 M600 500 L1080 675 M600 500 L600 675"/>
+</g>
+<ellipse cx="600" cy="508" rx="390" ry="34" fill="#000" opacity=".6" filter="url(#soft)"/>
+<path d="M238 474 C226 414 260 382 330 366 L424 328 C468 286 516 266 606 266 C700 266 748 290 790 330 L884 366 C948 384 972 414 960 474 L940 496 L262 496 Z" fill="url(#paint)" stroke="#0b0c10" stroke-width="5"/>
+<path d="M446 330 C482 292 526 282 606 282 C682 282 724 294 758 332 Z" fill="url(#glass)" stroke="#facc15" stroke-opacity=".35" stroke-width="3"/>
+<path d="M602 282 V330" stroke="#facc15" stroke-opacity=".35" stroke-width="3"/>
+<path d="M252 466 H948" stroke="#000" stroke-opacity=".45" stroke-width="4"/>
+
+  <!-- REFLEXO ESPELHADO (placeholder) -->
+  <path d="M262 420 C420 372 760 372 944 420 L940 462 C740 416 440 414 264 458 Z" fill="#ffffff" opacity=".09"/>
+  <path d="M300 392 C460 352 740 352 900 392" stroke="#ffffff" stroke-opacity=".35" stroke-width="4" fill="none"/>
+  <g fill="#ffffff" opacity=".8">
+   <circle cx="300" cy="330" r="3"/><circle cx="920" cy="348" r="4"/><circle cx="860" cy="292" r="2"/>
+  </g>
+
+<g>
+ <circle cx="400" cy="492" r="62" fill="#0b0c10" stroke="#facc15" stroke-width="5"/>
+ <circle cx="400" cy="492" r="28" fill="#2a2e36" stroke="#cbd5e1" stroke-opacity=".5" stroke-width="3"/>
+ <circle cx="816" cy="492" r="62" fill="#0b0c10" stroke="#facc15" stroke-width="5"/>
+ <circle cx="816" cy="492" r="28" fill="#2a2e36" stroke="#cbd5e1" stroke-opacity=".5" stroke-width="3"/>
+</g>
+<rect x="46" y="42" width="352" height="62" rx="12" fill="#0a0a0c" fill-opacity=".82" stroke="#facc15" stroke-opacity=".65"/>
+<text x="70" y="84" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="bold">PINTURA COMPLETA · placeholder</text>
+<text x="46" y="642" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">PLACEHOLDER — troque por foto real do serviço concluído</text>
+<text x="1154" y="642" text-anchor="end" fill="#facc15" font-family="Arial, sans-serif" font-size="18" font-weight="bold">DELUX CAR GARAGE</text>
+</svg>
