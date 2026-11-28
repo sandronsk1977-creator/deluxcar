@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import { site } from '../config/site'
+import { BrandAwareText, BrandText } from './BrandText'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -10,15 +11,17 @@ export function About() {
     <section id="sobre" className="relative border-y border-white/5 bg-[#0c0c0e] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          kicker="Sobre a DELUXCAR"
+          kicker={<>Sobre a <BrandText /></>}
           title="Paixão por automóveis. Compromisso com a excelência."
         />
 
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="text-lg leading-relaxed text-brand-gray sm:text-xl">{site.description}</p>
+            <p className="text-lg leading-relaxed text-brand-gray sm:text-xl">
+              <BrandAwareText text={site.description} />
+            </p>
             <p className="mt-6 leading-relaxed text-brand-gray/80">
-              Cada veículo é tratado com atenção individual — da preparação da superfície ao último detalhe do brilho. O resultado é um acabamento que respeita a identidade original do carro.
+              Cada veículo é tratado com atenção individual, da preparação da superfície ao último detalhe do brilho. O resultado é um acabamento que respeita a identidade original do carro.
             </p>
 
             <ul className="mt-9 flex flex-wrap gap-3">
@@ -37,8 +40,8 @@ export function About() {
           <Reveal delay={0.12} className="grid grid-cols-2 gap-4">
             <figure className="relative overflow-hidden rounded-lg border border-white/10">
               <img
-                src="/images/about-1.svg"
-                alt="Ilustração de veículo em processo de preparação para pintura"
+                src="/images/about-1.jpg"
+                alt="Técnico aplicando tinta na carroceria de um veículo"
                 loading="lazy"
                 className="h-full min-h-[260px] w-full object-cover"
               />
@@ -48,8 +51,8 @@ export function About() {
             </figure>
             <figure className="relative mt-10 overflow-hidden rounded-lg border border-white/10">
               <img
-                src="/images/about-2.svg"
-                alt="Ilustração de acabamento e brilho da pintura automotiva"
+                src="/images/about-2.jpg"
+                alt="Polimento de carro com máquina para realçar o brilho da pintura"
                 loading="lazy"
                 className="h-full min-h-[260px] w-full object-cover"
               />

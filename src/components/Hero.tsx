@@ -52,10 +52,10 @@ export function Hero() {
             initial={reduceMotion ? false : { opacity: 0, y: 28 }}
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08 }}
-            className="max-w-4xl text-[clamp(2.7rem,7vw,5.6rem)] font-black uppercase leading-[0.94] tracking-[-0.04em] text-white"
+            className="max-w-4xl text-[clamp(2rem,8vw,4.4rem)] font-black uppercase leading-[0.98] tracking-[-0.04em] text-white sm:text-[clamp(2.4rem,6.4vw,4.4rem)]"
           >
-            Seu carro com{' '}
-            <span className="chrome-text">aparência de novo.</span>
+            <span className="block">Seu carro com</span>
+            <span className="chrome-text block">aparência de novo.</span>
           </motion.h1>
 
           <motion.p
@@ -113,11 +113,11 @@ export function Hero() {
 
             <motion.img
               src={site.logo}
-              alt={`${site.brand} — ${site.slogan}`}
+              alt={`${site.brand}, ${site.slogan}`}
               initial={reduceMotion ? false : { opacity: 0, scale: 0.86, rotateZ: -3 }}
               animate={reduceMotion ? undefined : { opacity: 1, scale: 1, rotateZ: 0 }}
               transition={{ duration: 0.9, delay: 0.25, ease: [0.21, 0.6, 0.35, 1] }}
-              className="relative z-10 w-full max-w-[390px] object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.8)]"
+              className="logo-neon relative z-10 w-full max-w-[390px] object-contain"
             />
           </motion.div>
 

@@ -1,6 +1,7 @@
 import { AtSign } from 'lucide-react'
 import { site, whatsappUrl } from '../config/site'
 import { services } from '../data/services'
+import { BrandAwareText, BrandText } from './BrandText'
 
 export function Footer() {
   return (
@@ -8,10 +9,12 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_0.9fr]">
           <div>
-            <a href="#inicio" aria-label={`${site.brand} — início`} className="inline-block">
-              <img src={site.logo} alt="" className="h-16 w-auto max-w-[200px] object-contain" />
+            <a href="#inicio" aria-label={`${site.brand}, início`} className="inline-block">
+              <img src={site.logo} alt="" className="logo-neon h-16 w-auto max-w-[200px] object-contain" />
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-gray">{site.description}</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-gray">
+              <BrandAwareText text={site.description} />
+            </p>
           </div>
 
           <div>
@@ -66,9 +69,19 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-brand-gray sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.brand}. Todos os direitos reservados.</p>
           <p>
-            Desenvolvido por <span className="font-semibold text-white">Projetos Disruptivos</span>
+            © {new Date().getFullYear()} <BrandText />. Todos os direitos reservados.
+          </p>
+          <p>
+            Desenvolvido por{' '}
+            <a
+              href={site.developer.url}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white transition hover:text-brand-gold"
+            >
+              {site.developer.name}
+            </a>
           </p>
         </div>
       </div>

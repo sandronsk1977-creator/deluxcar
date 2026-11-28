@@ -17,11 +17,11 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080808]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <a href="#inicio" aria-label={`${site.brand} — início`} className="group flex items-center gap-3">
+        <a href="#inicio" aria-label={`${site.brand}, início`} className="group flex items-center gap-3">
           <img
             src={site.logo}
             alt=""
-            className="h-11 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+            className="logo-neon h-11 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </a>
 

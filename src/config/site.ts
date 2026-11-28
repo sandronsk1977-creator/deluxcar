@@ -1,11 +1,16 @@
 /**
  * Configuração central do site.
- * Todos os dados de contato ficam aqui — ajuste sem precisar mexer nos componentes.
+ * Todos os dados de contato ficam aqui. Ajuste sem precisar mexer nos componentes.
  */
 export const site = {
   brand: 'DELUXCAR',
   slogan: 'FUNILARIA E PINTURA',
   logo: '/logo-deluxcar.png',
+  // Comparador: mesma foto, com tratamento de pintura danificada no "antes".
+  beforeAfter: {
+    before: '/images/before-after-before.jpg',
+    after: '/images/before-after.jpg',
+  },
   description:
     'A DELUXCAR trabalha com funilaria e pintura automotiva, buscando entregar qualidade, atenção aos detalhes e um acabamento que valoriza cada veículo.',
 
@@ -17,8 +22,8 @@ export const site = {
 
   contact: {
     phoneLabel: '+55 (62) 99238-0125',
-    address: 'Rua Santa Rosa, Qd. 35, Lt. 02 — Setor Maysa 1, Trindade - GO, CEP 75380-331',
-    // Texto provisório explícito — substitua pelo horário real quando confirmado.
+    address: 'Rua Santa Rosa, Qd. 35, Lt. 02, Setor Maysa 1, Trindade - GO, CEP 75380-331',
+    // Texto provisório explícito. Substitua pelo horário real quando confirmado.
     hours: 'A definir',
     instagramLabel: '@delux_car_oficial',
     instagramUrl: 'https://www.instagram.com/delux_car_oficial/',
@@ -31,6 +36,10 @@ export const site = {
     { label: 'Galeria', href: '#galeria' },
     { label: 'Contato', href: '#contato' },
   ],
+  developer: {
+    name: 'Projetos Disruptivos',
+    url: 'https://projetosdisruptivos.com.br/',
+  },
 } as const
 
 export function whatsappUrl(message: string = site.whatsapp.message): string {

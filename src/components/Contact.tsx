@@ -1,5 +1,6 @@
 import { AtSign, Clock, MapPin, Phone } from 'lucide-react'
 import { mapsEmbedUrl, mapsUrl, site, whatsappUrl } from '../config/site'
+import { BrandText } from './BrandText'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -17,13 +18,15 @@ export function Contact() {
         <SectionHeading
           kicker="Contato"
           title="Vamos conversar sobre o seu carro."
-          description="Os dados abaixo ficam centralizados em src/config/site.ts — atualize quando quiser."
+          description={<>Os dados abaixo ficam centralizados em src/config/site.ts. Atualize quando quiser.</>}
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <div className="h-full rounded-lg border border-white/10 bg-gradient-to-br from-[#141416] to-[#0a0a0c] p-7 sm:p-9">
-              <h3 className="text-xl font-black uppercase tracking-tight text-white">Fale com a DELUXCAR</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight text-white">
+                Fale com a <BrandText />
+              </h3>
               <div className="mt-7 space-y-1">
                 {contactRows.map((row) => {
                   const Icon = row.icon

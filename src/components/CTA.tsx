@@ -1,6 +1,8 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { whatsappUrl } from '../config/site'
+import { BrandAwareText } from './BrandText'
 import { Reveal } from './Reveal'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 export function CTA() {
   return (
@@ -10,13 +12,13 @@ export function CTA() {
 
       <Reveal className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
         <span className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full border border-brand-red/50 bg-brand-red/10 text-brand-red">
-          <MessageCircle size={24} aria-hidden="true" />
+          <WhatsAppIcon size={24} />
         </span>
         <h2 className="text-3xl font-black uppercase leading-[1.05] tracking-tight text-white sm:text-5xl">
           Seu carro merece o melhor!
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-brand-gray sm:text-lg">
-          Entre em contato com a DELUXCAR e solicite seu orçamento.
+          <BrandAwareText text="Entre em contato com a DELUXCAR e solicite seu orçamento." />
         </p>
         <a
           href={whatsappUrl()}

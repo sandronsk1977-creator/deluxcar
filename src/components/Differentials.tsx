@@ -1,5 +1,6 @@
 import { CheckCircle2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { BrandText } from './BrandText'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -16,10 +17,11 @@ export function Differentials() {
     <section id="diferenciais" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          kicker="Por que a DELUXCAR"
+          kicker={<>Por que a <BrandText /></>}
           title="Detalhes que fazem a diferença."
           description="Mais do que reparo, um compromisso com o jeito certo de cuidar do seu carro."
           align="center"
+          titleClassName="whitespace-nowrap text-[clamp(1.1rem,5.6vw,2.25rem)]"
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

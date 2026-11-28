@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X, ZoomIn } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { galleryCategories, galleryItems, type GalleryCategory, type GalleryItem } from '../data/gallery'
+import { BeforeAfter } from './BeforeAfter'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -28,8 +29,12 @@ export function Gallery() {
         <SectionHeading
           kicker="Galeria de trabalhos"
           title="Resultados que falam por si."
-          description="Imagens provisórias de boa qualidade — substitua pelas fotografias reais da DELUXCAR quando quiser."
+          description="Arraste a linha e veja a transformação. Clique nas fotos para ampliar os trabalhos."
         />
+
+        <div className="mt-12">
+          <BeforeAfter />
+        </div>
 
         <Reveal className="mt-10 flex flex-wrap gap-2">
           {galleryCategories.map((category) => (
@@ -65,7 +70,7 @@ export function Gallery() {
               >
                 <img
                   src={item.image}
-                  alt={`${item.title} — imagem provisória`}
+                  alt={item.title}
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
                 />

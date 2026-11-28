@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Ajuste o domínio abaixo quando o site for publicado. -->
   <url>
-    <loc>https://deluxcar.com.br/</loc>
+    <loc>https://deluxcargarage.projetosdisruptivos.com.br/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

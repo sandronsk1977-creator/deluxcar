@@ -23,7 +23,7 @@ export function Services() {
                   <div className="relative h-44 overflow-hidden">
                     <img
                       src={service.image}
-                      alt={`Ilustração do serviço de ${service.title.toLowerCase()}`}
+                      alt={`Serviço de ${service.title.toLowerCase()}`}
                       loading="lazy"
                       className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
                     />
