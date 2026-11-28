@@ -1,81 +1,99 @@
-# Delux Car Garage — site oficial (versão local)
+# DELUXCAR — site institucional
 
-Site institucional estático, responsivo e otimizado para SEO local em Trindade - GO.
-Sem frameworks, sem build e sem dependências em runtime — é só abrir o `index.html`.
+Site institucional premium para **DELUXCAR — Funilaria e Pintura**, com foco em conversão pelo WhatsApp.
+
+Stack: **React + Vite + TypeScript + Tailwind CSS v4 + Framer Motion + Lucide React**.
+A profundidade da logo é feita com CSS 3D + Framer Motion (sem Three.js/R3F), para manter o efeito leve também no celular.
 
 ## Rodar localmente
 
-Duas opções:
-
-1. Abrir `index.html` direto no navegador.
-2. Recomendado (evita bloqueios de iframe/mapa em `file://`):
-
 ```powershell
 cd "C:\Users\Sandro\Documents\Default Project\DeluxCar"
-python -m http.server 8080
+npm install
+npm run dev
 ```
 
-Acesse `http://localhost:8080`.
+Abra `http://localhost:5173`.
+
+Build de produção:
+
+```powershell
+npm run build
+npm run preview
+```
 
 ## Estrutura
 
 ```
 DeluxCar/
-├── index.html                  # páginas, SEO, Schema.org e conteúdo
-├── logo-deluxcar.png           # PLACEHOLDER da logo (trocar pela oficial)
-├── assets/
-│   ├── css/style.css           # tema, 3D, responsividade
-│   ├── js/main.js              # tilt, partículas, slider e menu
-│   └── img/
-│       ├── og-preview.jpg      # PLACEHOLDER da imagem Open Graph
-│       ├── antes.svg           # PLACEHOLDER do "antes"
-│       ├── depois.svg          # PLACEHOLDER do "depois"
-│       └── galeria-1..6.svg    # PLACEHOLDERs da galeria
-└── tools/generate_placeholders.py  # gerador dos placeholders (Pillow)
+├── index.html                  # meta tags, Open Graph, JSON-LD, favicon
+├── logo-deluxcar.png           # LOGO OFICIAL (fonte única — já enviada)
+├── public/
+│   ├── logo-deluxcar.png       # cópia sincronizada automaticamente
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── images/                 # imagens provisórias (SVG + OG JPG)
+├── scripts/sync-assets.mjs     # copia a logo da raiz para public/
+├── src/
+│   ├── config/site.ts          # contato, WhatsApp, navegação
+│   ├── data/                   # serviços e galeria
+│   ├── components/             # Header, Hero, About, Services, Gallery, etc.
+│   ├── App.tsx
+│   ├── index.css               # Tailwind + textura carbono, neon, animações
+│   └── main.tsx
+├── tools/generate_placeholders.py
+└── legacy-static/              # versão estática anterior (arquivada)
 ```
 
-## ⚠️ Antes de publicar
+## Logo
 
-1. **Logo oficial:** substitua `logo-deluxcar.png` pelo arquivo real da oficina, mantendo o mesmo nome.
-2. **Fotos reais:** troque `assets/img/antes.svg`, `assets/img/depois.svg` e `galeria-1..6.svg`
-   por JPG/WebP reais. Mantenha a proporção 16:9 ou ajuste o `aspect-ratio` no CSS.
-   - Para o comparador, use duas fotos do **mesmo ângulo/enquadramento** para o efeito ficar convincente.
-   - Troque também os `alt` das imagens e o texto dos placeholders.
-3. **Open Graph:** substitua `assets/img/og-preview.jpg` por uma imagem real 1200x630 e
-   atualize as URLs absolutas (`og:image`, `twitter:image`, `canonical`, `@id` do JSON-LD)
-   para o domínio final.
-4. **Google Maps:** o iframe já aponta para o endereço informado. Confira se o pin caiu no
-   ponto exato; se necessário, gere o link "Compartilhar → Incorporar um mapa" e troque o `src`.
-5. **Avaliação 5.0:** o selo está visível no hero. No JSON-LD, `aggregateRating` foi omitido
-   de propósito para não inventar `reviewCount`. Adicione-o quando o número real de avaliações
-   estiver confirmado (Google exige `ratingValue` + `reviewCount`).
-6. **Telefone/WhatsApp e Instagram:** já configurados com `(62) 99238-0125` e `@delux_car_oficial`.
+A logo original foi preservada — não foi recriada nem alterada. Ela fica na raiz em `logo-deluxcar.png`.
 
-## Regenerar placeholders
+Os scripts `dev` e `build` executam automaticamente `npm run sync-assets`, que copia esse arquivo para `public/logo-deluxcar.png`.
+Ao trocar a imagem, substitua o arquivo na raiz e reinicie o dev/build (ou rode `npm run sync:assets`).
+
+## Dados configuráveis
+
+Tudo que pode mudar sem editar componentes está em `src/config/site.ts`:
+
+- `whatsapp.number` — somente dígitos com DDI; deixe vazio para desativar os links.
+- `whatsapp.message` — texto automático: *"Olá! Conheci a DELUXCAR pelo site e gostaria de solicitar um orçamento."*
+- `contact.phoneLabel`, `address`, `hours`, `instagramLabel`, `instagramUrl`.
+- `nav` — itens do menu.
+
+> `contact.hours` está como **"A definir"** de propósito: não inventamos horário de funcionamento.
+> Os demais dados já tinham sido informados antes; confirme-os antes de publicar.
+
+Se alterar telefone/endereço, atualize também o JSON-LD em `index.html` (está duplicado lá para SEO estático).
+
+## Imagens provisórias
+
+As imagens em `public/images/` são SVGs escuros com iluminação vermelha/dourada, criados apenas para demonstrar o layout. Substitua por fotos reais mantendo os mesmos nomes:
+
+- `about-1.svg`, `about-2.svg`
+- `service-1.svg` … `service-6.svg`
+- `gallery-1.svg` … `gallery-6.svg` (`gallery-1` é o antes/depois)
+- `og-preview.jpg` — imagem 1200×630 para redes sociais
+
+Para regenerar os placeholders:
 
 ```powershell
 pip install pillow
 python tools/generate_placeholders.py
 ```
 
-## Git
+## SEO
 
-O repositório já foi iniciado e commitado localmente.
+- Meta title/description, Open Graph, Twitter Card, JSON-LD `AutoBodyShop`, favicon com a própria logo.
+- `robots.txt` e `sitemap.xml` inclusos.
+- **Antes de publicar:** troque `https://deluxcar.com.br` em `index.html`, `robots.txt` e `sitemap.xml` pelo domínio real.
 
-```powershell
-git status
-git add .
-git commit -m "Ajustes no site Delux Car Garage"
-```
+## Verificações já executadas
 
-## Performance e acessibilidade
-
-- CSS e JS próprios, sem bibliotecas 3D pesadas: o efeito usa `perspective` + `transform` e
-  `requestAnimationFrame` com no máximo uma atualização por frame.
-- Animações respeitam `prefers-reduced-motion`.
-- slider "antes e depois" é arrastável com mouse/toque e operável por teclado
-  (setas, Page Up/Down, Home/End) via `role="slider"`.
-- menu, logo e mapa têm fallbacks/estados acessíveis; imagens da galeria são `loading="lazy"`.
+- `npm run build` — sucesso (TypeScript + Vite).
+- Lighthouse local: **SEO 1.0 • Acessibilidade 1.0 • Boas práticas 1.0**, sem falhas.
+- Menu mobile, filtros da galeria, lightbox (inclusive fechar com `Esc`) e links de WhatsApp testados no navegador.
+- Sem overflow horizontal e sem erros no console.
 
 ---
 

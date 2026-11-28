@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Ajuste o domínio abaixo quando o site for publicado.
+Sitemap: https://deluxcar.com.br/sitemap.xml

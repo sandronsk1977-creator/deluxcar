@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-black: #080808;
+  --color-brand-red: #e50914;
+  --color-brand-red-light: #ff4b55;
+  --color-brand-gold: #ffc400;
+  --color-brand-white: #ffffff;
+  --color-brand-gray: #a7a7a7;
+
+  --font-sans: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: #080808;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #e50914;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffc400;
+    outline-offset: 3px;
+  }
+}
+
+/* Textura inspirada em fibra de carbono */
+.carbon-texture {
+  background-image:
+    radial-gradient(circle at 75% 15%, rgba(229, 9, 20, 0.12), transparent 35%),
+    radial-gradient(circle at 15% 75%, rgba(255, 196, 0, 0.07), transparent 32%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px);
+}
+
+/* Linhas de velocidade/energia */
+.speed-lines {
+  background-image: repeating-linear-gradient(
+    105deg,
+    transparent 0 46px,
+    rgba(255, 255, 255, 0.035) 46px 48px,
+    transparent 48px 110px
+  );
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  animation: speed-drift 18s linear infinite;
+}
+
+@keyframes speed-drift {
+  to {
+    background-position: 220px 0;
+  }
+}
+
+.chrome-text {
+  background: linear-gradient(175deg, #ffffff 10%, #d8d8d8 40%, #8f8f8f 58%, #ffffff 74%, #ffc400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.service-card:hover {
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(229, 9, 20, 0.08);
+}
+
+.wa-float::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid currentColor;
+  border-radius: inherit;
+  opacity: 0.5;
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  0% { transform: scale(0.94); opacity: 0.45; }
+  70%, 100% { transform: scale(1.14); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
